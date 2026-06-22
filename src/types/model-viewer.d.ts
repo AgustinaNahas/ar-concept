@@ -1,0 +1,35 @@
+import type { DetailedHTMLProps, HTMLAttributes } from 'react';
+import type { ModelViewerElement } from './model-viewer';
+
+type ModelViewerAttributes = DetailedHTMLProps<
+  HTMLAttributes<ModelViewerElement>,
+  ModelViewerElement
+> & {
+  src?: string;
+  poster?: string;
+  alt?: string;
+  ar?: boolean | '';
+  'ar-modes'?: string;
+  'ar-scale'?: string;
+  'camera-controls'?: boolean | '';
+  'touch-action'?: string;
+  'auto-rotate'?: boolean | '';
+  'auto-rotate-delay'?: string | number;
+  'rotation-per-second'?: string;
+  'shadow-intensity'?: string | number;
+  'environment-image'?: string;
+  exposure?: string | number;
+  loading?: 'auto' | 'lazy' | 'eager';
+  reveal?: 'auto' | 'manual';
+  'interaction-prompt'?: 'auto' | 'when-focused' | 'none';
+  'ios-src'?: string;
+  scale?: string;
+};
+
+declare module 'react' {
+  namespace JSX {
+    interface IntrinsicElements {
+      'model-viewer': ModelViewerAttributes;
+    }
+  }
+}

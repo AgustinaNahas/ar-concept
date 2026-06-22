@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" fill="none">
+  <ellipse cx="160" cy="220" rx="90" ry="16" fill="white" opacity="0.08"/>
+  <path
+    d="M96 148c0-22 18-40 64-40s64 18 64 40v36c0 22-18 40-64 40s-64-18-64-40v-36z"
+    stroke="white"
+    stroke-width="3"
+    opacity="0.35"
+  />
+  <path d="M120 148h80" stroke="white" stroke-width="3" opacity="0.2"/>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" fill="none">
+  <ellipse cx="160" cy="248" rx="72" ry="14" fill="white" opacity="0.08"/>
+  <path
+    d="M108 112h88c6 0 10 4 10 10v72c0 28-20 50-54 50s-54-22-54-50v-72c0-6 4-10 10-10z"
+    stroke="white"
+    stroke-width="3"
+    opacity="0.35"
+  />
+  <path
+    d="M206 136h18c14 0 24 10 24 24s-10 24-24 24h-18"
+    stroke="white"
+    stroke-width="3"
+    opacity="0.35"
+  />
+</svg>

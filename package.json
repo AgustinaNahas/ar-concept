@@ -1,0 +1,30 @@
+{
+  "name": "vr-concept",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "build:pages": "VITE_BASE_PATH=/vr-concept/ npm run build",
+    "preview": "vite preview",
+    "prepare-models": "tsx scripts/prepare-models.ts"
+  },
+  "dependencies": {
+    "@google/model-viewer": "^4.1.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.20",
+    "@types/react-dom": "^18.3.6",
+    "@vitejs/plugin-react": "^4.3.4",
+    "tsx": "^4.22.4",
+    "typescript": "~5.6.3",
+    "vite": "^5.4.14",
+    "@types/node": "^22.15.21"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
