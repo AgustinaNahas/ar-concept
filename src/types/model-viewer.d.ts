@@ -14,14 +14,16 @@ type ModelViewerAttributes = DetailedHTMLProps<
   'camera-controls'?: boolean | '';
   'touch-action'?: string;
   'auto-rotate'?: boolean | '';
-  'auto-rotate-delay'?: string | number;
   'rotation-per-second'?: string;
+  'auto-rotate-delay'?: string | number;
   'shadow-intensity'?: string | number;
   'environment-image'?: string;
   exposure?: string | number;
   loading?: 'auto' | 'lazy' | 'eager';
   reveal?: 'auto' | 'manual';
   'interaction-prompt'?: 'auto' | 'when-focused' | 'none';
+  'disable-zoom'?: boolean | '';
+  style?: React.CSSProperties;
   'ios-src'?: string;
   scale?: string;
   'camera-orbit'?: string;
@@ -29,6 +31,8 @@ type ModelViewerAttributes = DetailedHTMLProps<
   'field-of-view'?: string;
   'min-camera-orbit'?: string;
   'max-camera-orbit'?: string;
+  'max-field-of-view'?: string;
+  'min-field-of-view'?: string;
 };
 
 declare module 'react' {

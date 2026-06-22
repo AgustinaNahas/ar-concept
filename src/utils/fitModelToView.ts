@@ -1,9 +1,13 @@
 import type { ModelViewerElement } from '../types/model-viewer';
+import { getResponsiveCameraOrbit } from './cameraOrbit';
 
-/** Encuadra el modelo para que quepa en el visor en desktop y móvil. */
+/** Reencuadra usando el sistema nativo de model-viewer tras cargar o redimensionar. */
 export function fitModelToView(viewer: ModelViewerElement): void {
+  const rect = viewer.getBoundingClientRect();
+  if (rect.width < 1 || rect.height < 1) return;
+
   viewer.cameraTarget = 'auto auto auto';
-  viewer.cameraOrbit = 'auto 75deg auto';
-  viewer.fieldOfView = 'auto';
+  viewer.fieldOfView = '30deg';
+  viewer.cameraOrbit = getResponsiveCameraOrbit();
   viewer.jumpCameraToGoal?.();
 }

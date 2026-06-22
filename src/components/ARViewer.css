@@ -27,9 +27,7 @@
   opacity: 0.85;
 }
 
-.ar-viewer__model {
-  width: 100%;
-  height: 100%;
+.ar-viewer model-viewer {
   --poster-color: transparent;
   --progress-bar-color: #ffffff;
   --progress-bar-height: 2px;

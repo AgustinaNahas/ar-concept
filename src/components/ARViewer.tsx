@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import '@google/model-viewer';
+import { useModelViewerSize } from '../hooks/useModelViewerSize';
+import { useResponsiveCameraOrbit } from '../hooks/useResponsiveCameraOrbit';
 import type { ModelViewerElement } from '../types/model-viewer';
 import { isIOS } from '../utils/device';
 import { fitModelToView } from '../utils/fitModelToView';
@@ -24,6 +26,9 @@ export default function ARViewer({
   const [isLoading, setIsLoading] = useState(true);
   const [arSupported, setArSupported] = useState(false);
 
+  useModelViewerSize(viewerRef);
+  const cameraOrbit = useResponsiveCameraOrbit();
+
   const updateArSupport = useCallback(() => {
     const viewer = viewerRef.current;
     if (!viewer) return;
@@ -47,12 +52,19 @@ export default function ARViewer({
     viewer.addEventListener('error', handleError);
     viewer.addEventListener('ar-status', updateArSupport);
 
+    const scheduleFit = () => {
+      requestAnimationFrame(() => fitModelToView(viewer));
+    };
+    const resizeObserver = new ResizeObserver(scheduleFit);
+    resizeObserver.observe(viewer);
+
     updateArSupport();
 
     return () => {
       viewer.removeEventListener('load', handleLoad);
       viewer.removeEventListener('error', handleError);
       viewer.removeEventListener('ar-status', updateArSupport);
+      resizeObserver.disconnect();
     };
   }, [modelSrc, updateArSupport]);
 
@@ -79,14 +91,22 @@ export default function ARViewer({
         ios-src={iosSrc}
         poster={posterSrc}
         alt={productName}
+        style={{
+          display: 'block',
+          width: '100%',
+          height: '100%',
+          position: 'absolute',
+          inset: 0,
+        }}
         ar
         ar-modes="quick-look scene-viewer webxr"
         ar-scale="auto"
         camera-controls
-        camera-orbit="0deg 75deg auto"
-        field-of-view="auto"
-        min-camera-orbit="auto auto 50%"
-        max-camera-orbit="auto auto 200%"
+        camera-orbit={cameraOrbit}
+        camera-target="auto auto auto"
+        field-of-view="30deg"
+        min-camera-orbit="auto auto 55%"
+        max-camera-orbit="auto auto 140%"
         touch-action="pan-y"
         auto-rotate
         auto-rotate-delay="2000"
@@ -96,7 +116,6 @@ export default function ARViewer({
         loading="eager"
         reveal="auto"
         interaction-prompt="auto"
-        className="ar-viewer__model"
       >
         <div slot="poster" className="ar-viewer__poster">
           <img src={posterSrc} alt="" aria-hidden="true" />
