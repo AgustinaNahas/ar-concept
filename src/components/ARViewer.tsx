@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import '@google/model-viewer';
 import type { ModelViewerElement } from '../types/model-viewer';
 import { isIOS } from '../utils/device';
+import { fitModelToView } from '../utils/fitModelToView';
 import './ARViewer.css';
 
 type ARViewerProps = {
@@ -9,7 +10,6 @@ type ARViewerProps = {
   iosSrc: string;
   posterSrc: string;
   productName: string;
-  scale: string;
   onBack?: () => void;
 };
 
@@ -18,7 +18,6 @@ export default function ARViewer({
   iosSrc,
   posterSrc,
   productName,
-  scale,
   onBack,
 }: ARViewerProps) {
   const viewerRef = useRef<ModelViewerElement>(null);
@@ -29,7 +28,6 @@ export default function ARViewer({
     const viewer = viewerRef.current;
     if (!viewer) return;
 
-    // Chrome iOS exige ios-src; Safari puede generar USDZ desde GLB.
     const supported = viewer.canActivateAR || (isIOS() && Boolean(iosSrc));
     setArSupported(supported);
   }, [iosSrc]);
@@ -40,6 +38,7 @@ export default function ARViewer({
 
     const handleLoad = () => {
       setIsLoading(false);
+      fitModelToView(viewer);
       updateArSupport();
     };
     const handleError = () => setIsLoading(false);
@@ -55,10 +54,9 @@ export default function ARViewer({
       viewer.removeEventListener('error', handleError);
       viewer.removeEventListener('ar-status', updateArSupport);
     };
-  }, [updateArSupport]);
+  }, [modelSrc, updateArSupport]);
 
   const handleViewInAr = useCallback(() => {
-    // Debe ejecutarse en el gesto del usuario (requerido por iOS Quick Look).
     viewerRef.current?.activateAR?.();
   }, []);
 
@@ -79,13 +77,16 @@ export default function ARViewer({
         ref={viewerRef}
         src={modelSrc}
         ios-src={iosSrc}
-        scale={scale}
         poster={posterSrc}
         alt={productName}
         ar
         ar-modes="quick-look scene-viewer webxr"
         ar-scale="auto"
         camera-controls
+        camera-orbit="0deg 75deg auto"
+        field-of-view="auto"
+        min-camera-orbit="auto auto 50%"
+        max-camera-orbit="auto auto 200%"
         touch-action="pan-y"
         auto-rotate
         auto-rotate-delay="2000"

@@ -16,7 +16,6 @@ export default function App() {
           iosSrc={publicUrl(selectedProduct.iosSrc)}
           posterSrc={publicUrl(selectedProduct.posterSrc)}
           productName={selectedProduct.name}
-          scale={selectedProduct.scale}
           onBack={() => setSelectedProduct(null)}
         />
       </main>

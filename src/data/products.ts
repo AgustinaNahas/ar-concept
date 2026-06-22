@@ -4,7 +4,7 @@ export type Product = {
   modelSrc: string;
   iosSrc: string;
   posterSrc: string;
-  /** Escala para la vista 3D (model-viewer). En Chrome iOS el AR usa el .usdz: tras cambiar esto, ejecuta `npm run prepare-models`. */
+  /** Escala aplicada a los archivos .glb y .usdz. Tras cambiar, ejecuta `npm run prepare-models`. */
   scale: string;
 };
 

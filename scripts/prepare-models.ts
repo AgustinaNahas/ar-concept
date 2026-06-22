@@ -1,4 +1,4 @@
-import { mkdir, access, copyFile, unlink } from 'node:fs/promises';
+import { mkdir, access, copyFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execSync } from 'node:child_process';
@@ -52,7 +52,7 @@ function generateUsdz(glbName: string, usdzName: string): void {
 }
 
 async function main() {
-  console.log('Preparando USDZ escalados para AR (Chrome iOS)…\n');
+  console.log('Preparando modelos escalados (GLB + USDZ) para AR…\n');
 
   for (const product of products) {
     const glbName = path.basename(product.modelSrc);
@@ -61,23 +61,23 @@ async function main() {
     const isIdentity = scale[0] === 1 && scale[1] === 1 && scale[2] === 1;
 
     const sourcePath = await ensureSource(glbName);
-    const tempGlbName = `_ar_${glbName}`;
-    const tempGlbPath = path.join(modelsDir, tempGlbName);
+    const outputGlbPath = path.join(modelsDir, glbName);
 
     console.log(`${product.name}: scale ${product.scale}`);
 
     if (isIdentity) {
-      generateUsdz(path.basename(sourcePath), usdzName);
+      await copyFile(sourcePath, outputGlbPath);
     } else {
-      scaleGlbFile(sourcePath, tempGlbPath, scale);
-      generateUsdz(tempGlbName, usdzName);
-      await unlink(tempGlbPath);
+      scaleGlbFile(sourcePath, outputGlbPath, scale);
     }
 
+    generateUsdz(glbName, usdzName);
+
+    console.log(`  ✓ ${glbName}`);
     console.log(`  ✓ ${usdzName}\n`);
   }
 
-  console.log('Listo. Recarga la página en el iPhone (forzar recarga si hace falta).');
+  console.log('Listo. La escala queda aplicada en los archivos (Android, iOS y vista 3D).');
 }
 
 main().catch((error) => {

@@ -24,6 +24,11 @@ type ModelViewerAttributes = DetailedHTMLProps<
   'interaction-prompt'?: 'auto' | 'when-focused' | 'none';
   'ios-src'?: string;
   scale?: string;
+  'camera-orbit'?: string;
+  'camera-target'?: string;
+  'field-of-view'?: string;
+  'min-camera-orbit'?: string;
+  'max-camera-orbit'?: string;
 };
 
 declare module 'react' {
